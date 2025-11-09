@@ -1,12 +1,11 @@
-@import url('https://fonts.googleapis.com/css?family=Lato&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Ubuntu');
 
 *{
     box-sizing: border-box;
 }
 
 body{
-    background-image: linear-gradient(90deg, #7d5fff, #bbb2eb);
-    font-family: 'Roboto', sans-serif ;
+    font-family: 'Ubuntu', sans-serif ;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -15,46 +14,26 @@ body{
     margin: 0;
 }
 
-.search{
-    position: relative;
-    height: 50px;
-}
-
-.search .input{
-    background-color: #fff;
-    border: 0;
-    font-size: 18px;
-    padding: 15px;
-    height: 50px;
-    width: 50px;
-    transition: width 0.3s ease;
-}
-
-.btn{
-    background-color: #fff;
-    border: 0;
-    cursor: pointer;
-    font-size: 24px;
+.bg{
+    background: url('https://plus.unsplash.com/premium_photo-1681913193625-f74f7b695c2e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1470')no-repeat center center/cover;
     position: absolute;
-    top: 0;
-    left: 0;
-    height: 50px;
-    width: 50px;
-    transition: transform 0.3s ease;
+    top: -30px;
+    left: -30px;
+    width: calc(100vw + 60px);
+    height: calc(100vh + 60px);
+    z-index: -1;
+    filter: blur(0px);
 
 }
 
-.btn:focus,
-.input:focus {
-    outline: none;
+/* .bg.active {
+    filter: blur(0px);
+
+} */
+
+.loading-text{
+    font-size: 50px;
+    color: #fff;
 }
 
-.search.active .input{
-    width: 200px;
 
-
-}
-
-.search.active .btn{
-    transform: translateX(198px);
-}
