@@ -1,24 +1,17 @@
-const loadText = document.querySelector('.loading-text')
-const bg = document.querySelector('.bg')
+const boxes = document.querySelectorAll('.box')
 
-let load = 0;
+window.addEventListener('scroll',checkBoxes)
 
-let int = setInterval(blurring, 30)
-
-function blurring(){
-    load++
-
-    if(load>99){
-        clearInterval(int)
-    }
-
-    loadText.innerText = `${load}%`
-    loadText.style.opacity = scale(load,0,100,1,0)
-    bg.style.filter = `blur(${scale(load,0,100,30,0)}px)`
-
+checkBoxes()
+function checkBoxes(){
+    const triggerBottom = window.innerHeight/5 * 4 ;
+    boxes.forEach(box=>{
+        const boxTop = box.getBoundingClientRect().top
+        if(boxTop < triggerBottom){
+            box.classList.add('show')
+        }
+        else {
+            box.classList.remove('show')
+        }
+    })
 }
-
-const scale = (num, inMin, inMax, outMin, outMax)=>{
-    return (num - inMin) * (outMax - outMin) / (inMax - inMin) + outMin;
-}
-
